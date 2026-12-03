@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+// 引入 Astro 读取文件的工具
+import { getCollection } from 'astro:content';
+
+// 拿到 writing 文件夹下的所有文章
+const articles = await getCollection('writing');
+---
+
+<Layout>
+	<h1>文章</h1>
+	<p style="color: #666;">这里收集了我的长文和随笔。</p>
+	
+	<hr style="border-color: #f0e6d2; margin: 2rem 0;" />
+
+	<!-- 循环展示每一篇文章 -->
+	<ul style="list-style: none; padding: 0; text-align: left; max-width: 600px; margin: 0 auto;">
+		{articles.map((article) => (
+			<li style="margin-bottom: 1rem; font-size: 1.2rem;">
+				<a href={`/writing/${article.id}`} style="color: #e67e22; text-decoration: none;">
+					{article.data.title}
+				</a>
+				<span style="color: #999; font-size: 0.9rem; margin-left: 1rem;">
+					{article.data.date}
+				</span>
+			</li>
+		))}
+	</ul>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+// 1. 告诉 Astro 这个页面有哪些可能（把所有文章列出来）
+export async function getStaticPaths() {
+  const articles = await getCollection('writing');
+  return articles.map((article) => ({
+    params: { slug: article.id }, // 把文件名当做网址
+    props: { article },           // 把文章数据传给页面
+  }));
+}
+
+// 2. 接收上面传过来的文章数据
+const { article } = Astro.props;
+const { Content } = await render(article); // 把 Markdown 渲染成网页
+---
+
+<Layout>
+	<article style="max-width: 700px; margin: 0 auto; text-align: left;">
+		<!-- 返回按钮 -->
+		<a href="/writing" style="color: #e67e22; text-decoration: none; font-size: 0.9rem;">← 返回文章列表</a>
+		
+		<h1 style="margin-top: 1rem;">{article.data.title}</h1>
+		
+		<!-- 这里就是你的 Markdown 文章正文 -->
+		<div style="line-height: 1.8; font-size: 1.1rem; color: #444;">
+			<Content />
+		</div>
+	</article>
+</Layout>
