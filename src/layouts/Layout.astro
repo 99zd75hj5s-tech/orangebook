@@ -4,28 +4,71 @@
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>微橙观察簿</title>
+		<!-- 这里就是浏览器标签页的微缩 Logo -->
+		<link rel="icon" type="image/png" href="/vclogo01web.png" />
+		
 		<style>
-			body { font-family: system-ui, -apple-system, sans-serif; background-color: #fffaf5; color: #333; margin: 0; }
-            
-            /* 导航栏样式 */
-			nav {
-				padding: 1.5rem 1rem;
-				display: flex;
-				justify-content: center;
-				gap: 1.5rem;
-				border-bottom: 1px solid #f0e6d2;
-				margin-bottom: 2rem;
+			body { 
+				font-family: system-ui, -apple-system, sans-serif; 
+				background-color: #fffaf5; 
+				color: #333; 
+				margin: 0; 
 			}
-			nav a {
+            
+            /* 重新设计的导航栏：左右两端对齐 */
+			nav {
+				padding: 1rem 2rem;
+				display: flex;
+				justify-content: space-between; /* 左边 Logo，右边导航链接 */
+				align-items: center;
+				border-bottom: 1px solid #f0e6d2;
+				background-color: #fffaf5;
+			}
+
+			/* 左侧 Logo 和文字的区域 */
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 0.8rem;
+				text-decoration: none;
+				color: inherit;
+			}
+			.brand img {
+				width: 45px;  /* Logo 大小 */
+				height: 45px;
+				object-fit: contain;
+			}
+			.brand-text {
+				display: flex;
+				flex-direction: column;
+			}
+			.brand-title {
+				font-size: 1.2rem;
+				font-weight: bold;
+				color: #e67e22; /* 微橙主色调 */
+				line-height: 1.2;
+			}
+			.brand-subtitle {
+				font-size: 0.75rem;
+				color: #888;
+				letter-spacing: 0.5px;
+			}
+
+			/* 右侧导航链接区域 */
+			.nav-links {
+				display: flex;
+				gap: 1.5rem;
+			}
+			.nav-links a {
 				color: #666;
 				text-decoration: none;
-				font-size: 1.1rem;
+				font-size: 1rem;
 				font-weight: bold;
 				transition: color 0.3s;
 			}
-			nav a:hover {
+			.nav-links a:hover {
 				color: #e67e22;
 			}
 
@@ -33,20 +76,37 @@
 			.container {
 				text-align: center;
 				padding: 2rem;
+				min-height: calc(100vh - 80px); /* 保证页面有足够高度 */
+			}
+
+			/* 针对手机屏幕的适配 */
+			@media (max-width: 600px) {
+				nav { flex-direction: column; gap: 1rem; }
+				.nav-links { flex-wrap: wrap; justify-content: center; }
 			}
 		</style>
 	</head>
 	<body>
-        <!-- 公共导航栏，加上了首页 -->
 		<nav>
-			<a href="/">首页</a>
-			<a href="/writing">文章</a>
-			<a href="/photography">摄影</a>
-			<a href="/craft">手工</a>
-			<a href="/gaming">游戏</a>
+			<!-- 左侧：Logo 与文字 -->
+			<a href="/" class="brand">
+				<img src="/vclogo01web.png" alt="微橙观察簿 Logo" />
+				<div class="brand-text">
+					<span class="brand-title">微橙观察簿</span>
+					<span class="brand-subtitle">VV Orange Book</span>
+				</div>
+			</a>
+
+			<!-- 右侧：导航链接 -->
+			<div class="nav-links">
+				<a href="/">首页</a>
+				<a href="/writing">文章</a>
+				<a href="/photography">摄影</a>
+				<a href="/craft">手工</a>
+				<a href="/gaming">游戏</a>
+			</div>
 		</nav>
 
-        <!-- slot 就像是一个“占位符”，不同页面的内容会塞到这里 -->
 		<div class="container">
 			<slot />
 		</div>
