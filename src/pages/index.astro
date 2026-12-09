@@ -3,6 +3,350 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-	<h1 style="color: #e67e22; font-size: 3.5rem; margin-bottom: 0.5rem;">微橙观察簿</h1>
-	<p style="font-size: 1.2rem; color: #666;">一个把小事看大的个人观察站。文章 · 影像 · 手工 · 游戏</p>
+	<!-- 1. Hero 区域 -->
+	<section class="hero">
+		<div class="hero-content">
+			<h1 class="hero-title">微橙观察簿</h1>
+			<h2 class="hero-subtitle">VV Orange Book</h2>
+			<p class="hero-slogan">一个从小处观察的记事本</p>
+			<div class="hero-tags">
+				<span>文章 · 摄影 · 手工 · 游戏</span>
+				<span class="tag-muted">零售洞察 · GEO优化</span>
+			</div>
+		</div>
+		<div class="hero-visual">
+			<!-- 假设你已经把大图命名为 logo-large.png 并放在 public 里，如果没有，可以继续用 logo.png 撑一下 -->
+			<img src="/vclogo01web.png" alt="微橙观察簿大图" class="hero-img" />
+		</div>
+	</section>
+
+	<!-- 2. 最近更新区域 -->
+	<section class="recent-updates">
+		<div class="section-header">
+			<h2>最近更新</h2>
+		</div>
+		
+		<div class="card-grid">
+			<!-- 卡片 1：文章 -->
+			<a href="/writing" class="card">
+				<div class="card-image placeholder-orange">📝</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-09</span></div>
+					<h3 class="card-title">有感而发｜先苦后甜未必甜，先甜肯定甜了？</h3>
+				</div>
+			</a>
+
+			<!-- 卡片 2：摄影 -->
+			<a href="/photography" class="card">
+				<div class="card-image placeholder-blue">📷</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">摄影</span> <span class="date">12-08</span></div>
+					<h3 class="card-title">周末的街头光影记录</h3>
+				</div>
+			</a>
+
+			<!-- 卡片 3：手工 -->
+			<a href="/craft" class="card">
+				<div class="card-image placeholder-green">✂️</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">手工</span> <span class="date">12-07</span></div>
+					<h3 class="card-title">耗时两周的拼图终于完工了</h3>
+				</div>
+			</a>
+
+			<!-- 卡片 4：游戏 -->
+			<a href="/gaming" class="card">
+				<div class="card-image placeholder-purple">🎮</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">游戏</span> <span class="date">12-05</span></div>
+					<h3 class="card-title">《黑神话：悟空》通关体验与截图</h3>
+				</div>
+			</a>
+
+			<!-- 卡片 5：文章 -->
+			<a href="/writing" class="card">
+				<div class="card-image placeholder-orange">📝</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-01</span></div>
+					<h3 class="card-title">关于零售数字化的几点新思考</h3>
+				</div>
+			</a>
+
+			<!-- 卡片 6：摄影 -->
+			<a href="/photography" class="card">
+				<div class="card-image placeholder-blue">📷</div>
+				<div class="card-body">
+					<div class="card-meta"><span class="badge">摄影</span> <span class="date">11-28</span></div>
+					<h3 class="card-title">雨后的城市街道</h3>
+				</div>
+			</a>
+		</div>
+	</section>
+
+	<!-- 3. 页脚区域 -->
+	<footer class="site-footer">
+		<div class="footer-content">
+			<div class="footer-brand">
+				<img src="/vclogo01web.png" alt="Logo" class="footer-logo" />
+				<div>
+					<div class="footer-title">微橙观察簿</div>
+					<div class="footer-subtitle">VV Orange Book</div>
+				</div>
+			</div>
+			
+			<div class="footer-contact">
+				<div class="qr-item">
+					<img src="/qrcodegz.jpg" style="width: 80px; border-radius: 8px;" />
+					<span>公众号</span>
+				</div>
+				<div class="qr-item">
+					<img src="/qrcodeshipin.jpg" style="width: 80px; border-radius: 8px;" />
+					<span>视频号</span>
+				</div>
+			</div>
+			
+			<div class="footer-email">
+				<p>联系我：</p>
+				<a href="mailto:vvorange@126.com">vvorange@126.com</a>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			&copy; 2026 微橙观察簿. All rights reserved.
+		</div>
+	</footer>
+
 </Layout>
+
+<style>
+	/* 页面通用容器限制宽度 */
+	.hero, .recent-updates {
+		max-width: 1100px;
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+
+	/* --- 1. Hero 区域样式 --- */
+	.hero {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 4rem;
+		padding-bottom: 6rem;
+		gap: 3rem;
+	}
+	.hero-content {
+		flex: 1;
+		max-width: 500px;
+		text-align: left;
+	}
+	.hero-title {
+		font-size: 3.5rem;
+		color: #e67e22;
+		margin: 0 0 0.5rem 0;
+		letter-spacing: 2px;
+	}
+	.hero-subtitle {
+		font-size: 1.8rem;
+		color: #555;
+		margin: 0 0 1.5rem 0;
+		font-weight: 400;
+	}
+	.hero-slogan {
+		font-size: 1.2rem;
+		color: #666;
+		margin-bottom: 2rem;
+	}
+	.hero-tags {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+		font-size: 1.1rem;
+		font-weight: bold;
+		color: #444;
+	}
+	.tag-muted {
+		color: #888;
+		font-weight: normal;
+		font-size: 1rem;
+	}
+	.hero-visual {
+		flex: 1;
+		display: flex;
+		justify-content: flex-end;
+	}
+	.hero-img {
+		width: 100%;
+		max-width: 400px;
+		height: auto;
+	}
+
+	/* --- 2. 最近更新区域样式 --- */
+	.recent-updates {
+		padding-bottom: 6rem;
+	}
+	.section-header h2 {
+		font-size: 1.8rem;
+		border-bottom: 2px solid #f0e6d2;
+		padding-bottom: 0.5rem;
+		margin-bottom: 2rem;
+		text-align: left;
+	}
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr); /* 一行 3 列 */
+		gap: 2rem;
+	}
+	.card {
+		background: #fff;
+		border-radius: 12px;
+		overflow: hidden;
+		text-decoration: none;
+		color: inherit;
+		box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid #f5eee6;
+	}
+	.card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 25px rgba(230,126,34,0.1);
+	}
+	.card-image {
+		width: 100%;
+		height: 160px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 3rem;
+	}
+	/* 占位背景色 */
+	.placeholder-orange { background: #fff3e0; }
+	.placeholder-blue { background: #e3f2fd; }
+	.placeholder-green { background: #e8f5e9; }
+	.placeholder-purple { background: #f3e5f5; }
+
+	.card-body {
+		padding: 1.2rem;
+		text-align: left;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+	.card-meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 0.85rem;
+		margin-bottom: 0.8rem;
+	}
+	.badge {
+		background: #f0e6d2;
+		color: #d35400;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-weight: bold;
+	}
+	.date {
+		color: #999;
+	}
+	.card-title {
+		font-size: 1.1rem;
+		margin: 0;
+		line-height: 1.5;
+		color: #333;
+	}
+
+	/* --- 3. 页脚区域样式 --- */
+	.site-footer {
+		background-color: #fff;
+		border-top: 1px solid #f0e6d2;
+		padding: 3rem 2rem 1rem;
+		margin-top: 4rem;
+	}
+	.footer-content {
+		max-width: 1100px;
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		gap: 2rem;
+		margin-bottom: 2rem;
+	}
+	.footer-brand {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.footer-logo {
+		width: 40px;
+		height: auto;
+	}
+	.footer-title {
+		font-size: 1.2rem;
+		font-weight: bold;
+		color: #e67e22;
+	}
+	.footer-subtitle {
+		font-size: 0.8rem;
+		color: #888;
+	}
+	.footer-contact {
+		display: flex;
+		gap: 1.5rem;
+	}
+	.qr-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.85rem;
+		color: #666;
+	}
+	.qr-placeholder {
+		width: 80px;
+		height: 80px;
+		background: #f4f4f4;
+		border: 1px dashed #ccc;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #aaa;
+		font-size: 0.8rem;
+		border-radius: 8px;
+	}
+	.footer-email p {
+		font-size: 0.85rem;
+		color: #666;
+		margin: 0 0 0.5rem 0;
+	}
+	.footer-email a {
+		color: #e67e22;
+		text-decoration: none;
+	}
+	.footer-bottom {
+		text-align: center;
+		color: #aaa;
+		font-size: 0.85rem;
+		border-top: 1px solid #f9f9f9;
+		padding-top: 1rem;
+		max-width: 1100px;
+		margin: 0 auto;
+	}
+
+	/* 响应式适配 */
+	@media (max-width: 900px) {
+		.card-grid { grid-template-columns: repeat(2, 1fr); }
+		.hero { flex-direction: column; text-align: center; padding-top: 2rem; }
+		.hero-content { text-align: center; align-items: center; }
+		.hero-visual { justify-content: center; }
+		.hero-tags { align-items: center; }
+	}
+	@media (max-width: 600px) {
+		.card-grid { grid-template-columns: 1fr; }
+		.hero-title { font-size: 2.5rem; }
+		.footer-content { flex-direction: column; align-items: center; text-align: center; }
+		.footer-brand { flex-direction: column; }
+	}
+</style>
