@@ -2,30 +2,74 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 
-// 1. 告诉 Astro 这个页面有哪些可能（把所有文章列出来）
+// 1. 告诉 Astro 这个页面有哪些可能
 export async function getStaticPaths() {
   const articles = await getCollection('writing');
   return articles.map((article) => ({
-    params: { slug: article.id }, // 把文件名当做网址
-    props: { article },           // 把文章数据传给页面
+    params: { slug: article.id },
+    props: { article },
   }));
 }
 
-// 2. 接收上面传过来的文章数据
+// 2. 接收数据并渲染 Markdown
 const { article } = Astro.props;
-const { Content } = await render(article); // 把 Markdown 渲染成网页
+const { Content } = await render(article);
 ---
 
 <Layout>
-	<article style="max-width: 700px; margin: 0 auto; text-align: left;">
+	<article style="max-width: 700px; margin: 0 auto; text-align: left; padding-top: 2rem;">
 		<!-- 返回按钮 -->
 		<a href="/writing" style="color: #e67e22; text-decoration: none; font-size: 0.9rem;">← 返回文章列表</a>
 		
-		<h1 style="margin-top: 1rem;">{article.data.title}</h1>
+		<h1 style="margin-top: 1rem; font-size: 2.2rem; color: #333;">{article.data.title}</h1>
+		<div style="color: #999; font-size: 0.9rem; margin-bottom: 2rem;">
+			发布于 {article.data.date.toISOString().split('T')[0]}
+		</div>
 		
-		<!-- 这里就是你的 Markdown 文章正文 -->
-		<div style="line-height: 1.8; font-size: 1.1rem; color: #444;">
+		<!-- 文章正文排版 -->
+		<div class="article-content">
 			<Content />
 		</div>
 	</article>
 </Layout>
+
+<style>
+	.article-content {
+		line-height: 1.9; 
+		font-size: 1.08rem; 
+		color: #333;
+	}
+	/* 让 Markdown 里的二级标题更突出 */
+	.article-content :global(h2) {
+		margin-top: 2.5rem;
+		margin-bottom: 1rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid #f0e6d2;
+		color: #e67e22;
+	}
+	/* 三级标题 */
+	.article-content :global(h3) {
+		margin-top: 1.8rem;
+		margin-bottom: 0.8rem;
+		color: #444;
+	}
+	/* 列表缩进和间距 */
+	.article-content :global(ul), 
+	.article-content :global(ol) {
+		padding-left: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+	.article-content :global(li) {
+		margin-bottom: 0.5rem;
+	}
+	/* 引用块（导读部分）的样式 */
+	.article-content :global(blockquote) {
+		background: #fffaf5;
+		border-left: 4px solid #e67e22;
+		padding: 1rem 1.5rem;
+		margin: 1.5rem 0;
+		color: #666;
+		font-style: italic;
+		border-radius: 0 8px 8px 0;
+	}
+</style>
