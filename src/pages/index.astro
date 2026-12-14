@@ -1,5 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+// 1. 引入读取内容的工具
+import { getCollection } from 'astro:content';
+
+// 2. 获取 writing 文件夹下的所有文章
+const allArticles = await getCollection('writing');
+
+// 3. 按日期从近到远排序
+const sortedArticles = allArticles.sort((a, b) => {
+  return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
+});
+
+// 4. 只取最新的 6 篇
+const latestArticles = sortedArticles.slice(0, 6);
 ---
 
 <Layout>
@@ -31,8 +44,8 @@ import Layout from '../layouts/Layout.astro';
 			<a href="/writing" class="card">
 				<div class="card-image placeholder-orange">📝</div>
 				<div class="card-body">
-					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-09</span></div>
-					<h3 class="card-title">有感而发｜先苦后甜未必甜，先甜肯定甜了？</h3>
+					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-14</span></div>
+					<h3 class="card-title">零售观察 ｜ 数据孤岛“内耗”，快消企业的破局之道</h3>
 				</div>
 			</a>
 
@@ -67,8 +80,8 @@ import Layout from '../layouts/Layout.astro';
 			<a href="/writing" class="card">
 				<div class="card-image placeholder-orange">📝</div>
 				<div class="card-body">
-					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-01</span></div>
-					<h3 class="card-title">关于零售数字化的几点新思考</h3>
+					<div class="card-meta"><span class="badge">文章</span> <span class="date">12-09</span></div>
+					<h3 class="card-title">有感而发｜先苦后甜未必甜，先甜肯定甜了？</h3>
 				</div>
 			</a>
 
