@@ -1,8 +1,353 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const games = (await getCollection('gaming')).sort((a, b) => {
+	return b.data.date.getTime() - a.data.date.getTime();
+});
 ---
 
 <Layout>
-	<h1>游戏</h1>
-	<p>这里以后会放我的游戏截图和记录。</p>
+	<div class="gaming-page">
+		<h1>游戏</h1>
+		<p class="subtitle">我的游戏截图、短评和游玩记录。</p>
+
+		<hr class="divider" />
+
+		{games.length === 0 ? (
+			<p class="empty">还没有游戏记录。</p>
+		) : (
+			<div class="game-grid">
+				{games.map((game) => (
+					<article
+						class="game-card"
+						role="button"
+						tabindex="0"
+						data-title={game.data.title}
+						data-image={game.data.image}
+						data-review={game.data.review}
+						data-meta={[
+							game.data.platform,
+							game.data.status,
+							game.data.rating,
+						]
+							.filter(Boolean)
+							.join(' · ')}
+					>
+						<div class="game-image-wrap">
+							<img
+								src={game.data.image}
+								alt={game.data.title}
+								loading="lazy"
+							/>
+						</div>
+
+						<div class="game-body">
+							<div class="game-topline">
+								<h2 class="game-title">{game.data.title}</h2>
+								<span class="game-date">
+									{game.data.date.toISOString().split('T')[0]}
+								</span>
+							</div>
+
+							<div class="game-tags">
+								{game.data.platform && (
+									<span class="game-tag">{game.data.platform}</span>
+								)}
+								{game.data.status && (
+									<span class="game-tag">{game.data.status}</span>
+								)}
+								{game.data.rating && (
+									<span class="game-tag rating">{game.data.rating}</span>
+								)}
+							</div>
+
+							<p class="game-review">{game.data.review}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		)}
+	</div>
+
+	<!-- 灯箱 -->
+	<dialog class="game-lightbox" id="gameLightbox">
+		<div class="lightbox-inner">
+			<button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">
+				×
+			</button>
+
+			<div class="lightbox-image-wrap">
+				<img id="lightboxImage" src="" alt="" />
+			</div>
+
+			<div class="lightbox-info">
+				<div class="lightbox-meta" id="lightboxMeta"></div>
+				<h2 id="lightboxTitle"></h2>
+				<p id="lightboxReview"></p>
+			</div>
+		</div>
+	</dialog>
 </Layout>
+
+<style>
+	.gaming-page {
+		max-width: 960px;
+		margin: 0 auto;
+		text-align: left;
+	}
+
+	.subtitle {
+		color: #666;
+		margin-top: 0.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.divider {
+		border: none;
+		border-top: 1px solid #f0e6d2;
+		margin: 1.5rem 0 2rem;
+	}
+
+	.empty {
+		color: #999;
+	}
+
+	/* 2 列卡片网格 */
+	.game-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+	}
+
+	.game-card {
+		background: #fff;
+		border: 1px solid #f5eee6;
+		border-radius: 12px;
+		overflow: hidden;
+		cursor: pointer;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.game-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 10px 25px rgba(230, 126, 34, 0.1);
+	}
+
+	.game-card:focus-visible {
+		outline: 2px solid #e67e22;
+		outline-offset: 3px;
+	}
+
+	/* 关键：统一展示框，但不裁切你的截图 */
+	.game-image-wrap {
+		aspect-ratio: 4 / 3;
+		background: #fff7ed;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.5rem;
+	}
+
+	.game-image-wrap img {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+		display: block;
+		border-radius: 4px;
+	}
+
+	.game-body {
+		padding: 1.1rem 1.2rem 1.3rem;
+		text-align: left;
+	}
+
+	.game-topline {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.game-title {
+		font-size: 1.15rem;
+		margin: 0;
+		color: #333;
+	}
+
+	.game-date {
+		font-size: 0.85rem;
+		color: #999;
+		white-space: nowrap;
+	}
+
+	.game-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0.75rem 0;
+	}
+
+	.game-tag {
+		font-size: 0.78rem;
+		background: #f0e6d2;
+		color: #d35400;
+		padding: 2px 8px;
+		border-radius: 4px;
+		font-weight: bold;
+	}
+
+	.game-tag.rating {
+		background: #fff3e0;
+	}
+
+	.game-review {
+		margin: 0;
+		color: #555;
+		line-height: 1.7;
+		font-size: 0.95rem;
+	}
+
+	/* 灯箱 */
+	.game-lightbox {
+		border: none;
+		padding: 0;
+		background: transparent;
+		max-width: none;
+		max-height: none;
+		overflow: visible;
+	}
+
+	.game-lightbox::backdrop {
+		background: rgba(25, 20, 15, 0.82);
+		backdrop-filter: blur(4px);
+	}
+
+	.lightbox-inner {
+		background: #fffaf5;
+		border-radius: 12px;
+		padding: 1rem;
+		max-width: min(92vw, 1100px);
+		max-height: 92vh;
+		overflow: auto;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+		position: relative;
+	}
+
+	.lightbox-close {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.6rem;
+		z-index: 2;
+		border: none;
+		background: rgba(255, 255, 255, 0.9);
+		color: #333;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		font-size: 1.4rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.lightbox-close:hover {
+		background: #e67e22;
+		color: #fff;
+	}
+
+	.lightbox-image-wrap {
+		background: #111;
+		border-radius: 8px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 160px;
+	}
+
+	/* 灯箱中保持原图比例 */
+	.lightbox-image-wrap img {
+		max-width: 100%;
+		max-height: 70vh;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		display: block;
+	}
+
+	.lightbox-info {
+		padding: 1rem 0.4rem 0.2rem;
+		text-align: left;
+	}
+
+	.lightbox-meta {
+		font-size: 0.85rem;
+		color: #d35400;
+		margin-bottom: 0.4rem;
+	}
+
+	.lightbox-info h2 {
+		margin: 0 0 0.5rem;
+		color: #333;
+	}
+
+	.lightbox-info p {
+		margin: 0;
+		color: #555;
+		line-height: 1.7;
+	}
+
+	@media (max-width: 720px) {
+		.game-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	const lightbox = document.getElementById('gameLightbox') as HTMLDialogElement | null;
+	const lightboxImage = document.getElementById('lightboxImage') as HTMLImageElement | null;
+	const lightboxTitle = document.getElementById('lightboxTitle');
+	const lightboxReview = document.getElementById('lightboxReview');
+	const lightboxMeta = document.getElementById('lightboxMeta');
+	const closeBtn = document.getElementById('lightboxClose');
+
+	if (lightbox && lightboxImage && lightboxTitle && lightboxReview && lightboxMeta) {
+		const cards = document.querySelectorAll<HTMLElement>('.game-card');
+
+		const openLightbox = (card: HTMLElement) => {
+			const image = card.dataset.image || '';
+			const title = card.dataset.title || '';
+			const review = card.dataset.review || '';
+			const meta = card.dataset.meta || '';
+
+			lightboxImage.src = image;
+			lightboxImage.alt = title;
+			lightboxTitle.textContent = title;
+			lightboxReview.textContent = review;
+			lightboxMeta.textContent = meta;
+
+			lightbox.showModal();
+		};
+
+		cards.forEach((card) => {
+			card.addEventListener('click', () => openLightbox(card));
+			card.addEventListener('keydown', (event) => {
+				if (event.key === 'Enter' || event.key === ' ') {
+					event.preventDefault();
+					openLightbox(card);
+				}
+			});
+		});
+
+		closeBtn?.addEventListener('click', () => lightbox.close());
+
+		lightbox.addEventListener('click', (event) => {
+			if (event.target === lightbox) {
+				lightbox.close();
+			}
+		});
+	}
+</script>
